@@ -123,6 +123,10 @@ func (s *Set) Validate(f *frame.Frame) error {
 					s.Source, variable, level, f.Name)
 			}
 		}
+		if sum := target.Sum(); math.Abs(sum-1) > SumTolerance {
+			return fmt.Errorf("%s: the shares for %s add up to %.6f, not 1; a margin has to cover the whole population",
+				s.Source, variable, sum)
+		}
 	}
 	return nil
 }
